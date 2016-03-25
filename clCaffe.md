@@ -9,11 +9,10 @@ This repo contains an OpenCL backend for Caffe from Intel. Besides seamless inte
 *  Switch among OpenCL, CPU and CUDA implementations (Now only support build time switching)
 *  It is tested on Intel, AMD and NVidia, with support to OpenCL 1.1 and up
 
-The branch which is actively developed is opencl which we keep it synced with the BVLC caffe's opencl
-branch. We already integrated most important spatial domain/fft domain convolution implementations into
-it and you are encouraging to use this branch.
+The active branch is opencl which we keep it synced with the BVLC caffe's opencl branch. We already integrated most important spatial domain/fft domain convolution implementations into it and you are encouraging to use this branch.
 
 # Dependencies
+* OpenCL runtime and driver, please see _Usage_ section for details
 * OpenCL BLAS. which is at https://github.com/clMathLibraries/clBLAS
 * ISAAC which is at https://github.com/ptillet/isaac
 * (optional) OpenCL FFT to run frequency domain convolution https://github.com/clMathLibraries/clFFT
