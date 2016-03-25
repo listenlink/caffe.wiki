@@ -74,7 +74,8 @@ Take AlexNet as an example, we edit file $CAFFE_ROOT/models/bvlc_alexnet/train_v
 
 In our test on Intel BDW Xeon CPU E3-12xx v4@3.40GHz, GT3e GPU @1.15GHz with 128MB eDRAM  (peak 0.88 TFlops), the following is the time performance using AlexNet as benchmark (you may get better performance with latest opencl sdk.):
 
-     *Classification*
+*Classification*
+
      (ref) CPU+ATLAS: 8 img/sec
      (ref) CPU+OpenBLAS: 10 img/sec
      (ref) CPU+MKL: 65 img/sec
@@ -82,7 +83,8 @@ In our test on Intel BDW Xeon CPU E3-12xx v4@3.40GHz, GT3e GPU @1.15GHz with 128
      OpenCL backend spatial domain: 165 img/sec
      OpenCL backend frequency domain: 60 img/sec
 
-     *Training*
+*Training*
+
      (ref) CPU+ATLAS: 4 img/sec
      (ref) CPU+OpenBLAS: 5 img/sec
      (ref) CPU+MKL: 28 img/sec
