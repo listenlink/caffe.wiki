@@ -18,10 +18,17 @@ The active branch is opencl which we keep it synced with the BVLC caffe's opencl
 * (optional) OpenCL FFT to run frequency domain convolution https://github.com/clMathLibraries/clFFT
 * Viennacl latest git master version which is at: https://github.com/viennacl/viennacl-dev
 
+# How to build
+
+
+    # cmake -DUSE_GREENTEA=ON -DUSE_FFT=ON -DUSE_ISAAC=ON path_to_caffe_source
+    # make -jn
+    # make -jn runtest
+
 # Usage
 
 To enable opencl backend you need to build it as below:
- # cmake -DUSE_GREENTEA=ON -DUSE_FFT=ON -DUSE_ISAAC=ON path_to_caffe_source
+ 
 
 For 4th or 5th generation Intel Cores and Intel® Xeon® v3, or Intel® Xeon® v4 processor. We recommend the driver at the following link: https://software.intel.com/en-us/articles/opencl-drivers#latest_linux_driver. For 3th generation cores and atom, we recommend Beignet: https://www.freedesktop.org/wiki/Software/Beignet/.
 
