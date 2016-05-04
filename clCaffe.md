@@ -1,4 +1,4 @@
-# Caffe's OpenCL for Intel
+# Caffe's OpenCL backend for Intel
 This repo contains an OpenCL backend for Caffe from Intel. Besides seamless integration of OpenCL support to original Caffe framework, this backend also provides the following major features:
 
 *  Implementation of three types of convolution engines in the forward pass
