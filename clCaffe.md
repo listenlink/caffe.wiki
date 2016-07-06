@@ -72,6 +72,10 @@ Take AlexNet as an example, we edit file $CAFFE_ROOT/models/bvlc_alexnet/train_v
        }
      }
 
+# Performance Tuning
+For batch size much larger than 1, we recommend to use ISAAC as the blas library.
+For batch size equal to 1, we recommend to use default blas library. This may change soon as ISAAC is in active development now.
+
 # Performance reference
 
 In our test on Intel BDW Xeon CPU E3-12xx v4@3.40GHz, GT3e GPU @1.15GHz with 128MB eDRAM  (peak 0.88 TFlops), the following is the time performance using AlexNet as benchmark (you may get better performance with latest opencl sdk.):
