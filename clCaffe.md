@@ -74,26 +74,4 @@ Take AlexNet as an example, we edit file $CAFFE_ROOT/models/bvlc_alexnet/train_v
 
 # Performance Tuning
 For batch size much larger than 1, we recommend to use ISAAC as the blas library.
-For batch size equal to 1, we recommend to use default blas library. This may change soon as ISAAC is in active development now.
-
-# Performance reference
-
-In our test on Intel BDW Xeon CPU E3-12xx v4@3.40GHz, GT3e GPU @1.15GHz with 128MB eDRAM  (peak 0.88 TFlops), the following is the time performance using AlexNet as benchmark (you may get better performance with latest opencl sdk.):
-
-*Classification*
-
-     (ref) CPU+ATLAS: 8 img/sec
-     (ref) CPU+OpenBLAS: 10 img/sec
-     (ref) CPU+MKL: 65 img/sec
-     OpenCL backend GEMM: 89 img/sec
-     OpenCL backend spatial domain: 290 img/sec
-     OpenCL backend frequency domain: 60 img/sec
-
-*Training*
-
-     (ref) CPU+ATLAS: 4 img/sec
-     (ref) CPU+OpenBLAS: 5 img/sec
-     (ref) CPU+MKL: 28 img/sec
-     OpenCL backend GEMM: 28 img/sec
-     OpenCL backend spatial domain: 54 img/sec
-     OpenCL backend frequency domain: 19 img/sec
+For batch size equal to 1, we recommend to use default blas library. This may change soon as ISAAC is in active development now. We are going to publish our internal ISAAC effort soon, please stay tuned. After that, use ISAAC will always be the best choice for performance on Intel platform.
