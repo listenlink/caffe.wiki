@@ -76,7 +76,7 @@ Test your install by benchmarking the Alexnet example:
 
     ./tools/caffe time -model ../models/bvlc_alexnet/deploy.prototxt -gpu 0
 
-# OpenCL driver for Intel platforms
+# OpenCL drivers for Intel platforms
 
 For 4th or 5th generation Intel Cores and Intel® Xeon® v3, or Intel® Xeon® v4 processor. We recommend the driver at the following link: https://software.intel.com/en-us/articles/opencl-drivers#latest_linux_driver. For 3th generation cores and atom, we recommend Beignet: https://www.freedesktop.org/wiki/Software/Beignet/.
 
