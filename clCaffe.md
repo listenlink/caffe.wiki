@@ -14,7 +14,7 @@ The active branch is opencl which we keep it synced with the BVLC caffe's opencl
 # Dependencies
 * OpenCL runtime and driver, please see _Usage_ section for details
 * OpenCL BLAS. which is at https://github.com/clMathLibraries/clBLAS
-* ISAAC which is at https://github.com/ptillet/isaac; please use commit 6ac5e1.... The latest version has regressions currently.
+* ISAAC. The upstream version is at https://github.com/ptillet/isaac. But for now, please use https://github.com/intel/isaac as some of the performance tuning patch is still under review and not merged.
 * (optional) OpenCL FFT to run frequency domain convolution https://github.com/clMathLibraries/clFFT
 * Viennacl latest git master version which is at: https://github.com/viennacl/viennacl-dev
 
@@ -31,10 +31,8 @@ clCaffe depends on ViennaCL and ISAAC for optimal performance.
     make -j4
     make install
     cd $HOME/code
-    git clone https://github.com/ptillet/isaac
+    git clone https://github.com/intel/isaac
     cd isaac
-    git checkout 6ac5e1f55 -b clcaffe
-    git cherry-pick 6b725437
     mkdir build && cd build
     cmake -DCMAKE_INSTALL_PREFIX=$HOME/local .. && make -j4
 
