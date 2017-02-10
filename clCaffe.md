@@ -73,12 +73,11 @@ Make sure that Caffe is finding your Gen device:
     I0914 10:48:49.131283   890 common.cpp:409] Total global memory:           33609175040
  
 Test your install by benchmarking the Alexnet example:
+
     ./tools/caffe time -model ../models/bvlc_alexnet/deploy.prototxt -gpu 0
 
-# Usage
+# OpenCL driver for Intel platforms
 
-To enable opencl backend you need to build it as below:
- 
 For 4th or 5th generation Intel Cores and Intel® Xeon® v3, or Intel® Xeon® v4 processor. We recommend the driver at the following link: https://software.intel.com/en-us/articles/opencl-drivers#latest_linux_driver. For 3th generation cores and atom, we recommend Beignet: https://www.freedesktop.org/wiki/Software/Beignet/.
 
 The spatial domain convolution kernel supports all OpenCL platforms now. This convolution kernel
