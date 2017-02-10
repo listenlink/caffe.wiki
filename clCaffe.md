@@ -18,12 +18,62 @@ The active branch is opencl which we keep it synced with the BVLC caffe's opencl
 * (optional) OpenCL FFT to run frequency domain convolution https://github.com/clMathLibraries/clFFT
 * Viennacl latest git master version which is at: https://github.com/viennacl/viennacl-dev
 
-# How to build
+# Compile & install prerequisites
+Make sure you have installed all the regular Caffe dependencies as described here. 
+clCaffe depends on ViennaCL and ISAAC for optimal performance.
 
+    mkdir -p $HOME/code
+    cd $HOME/code
+    git clone https://github.com/viennacl/viennacl-dev.git
+    cd viennacl-dev
+    mkdir build && cd build
+    cmake -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX=$HOME/local - DOPENCL_LIBRARY=/opt/intel/opencl/libOpenCL.so ..
+    make -j4
+    make install
+    cd $HOME/code
+    git clone https://github.com/ptillet/isaac
+    cd isaac
+    git checkout 6ac5e1f55 -b clcaffe
+    git cherry-pick 6b725437
+    mkdir build && cd build
+    cmake -DCMAKE_INSTALL_PREFIX=$HOME/local .. && make -j4
 
-    # cmake -DUSE_GREENTEA=ON -DUSE_INTEL_SPATIAL=ON -DUSE_ISAAC=ON path_to_caffe_source
-    # make -jn
-    # make -jn runtest
+Optional, but recommended, is to install MKL. Otherwise you'll have to install Atlas or OpenBLAS to install Caffe. Install MKL for Ubuntu from http://softwareproducts.intel.com/ILC/. Before compiling clCaffe, export LD_LIBRARY_PATH to indicate MKL directory
+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/intel/mkl/lib/intel64_lin/
+
+We will clone and install the internal faster-rcnn branch, which contains the latest internal optimizations, and patches for running Faster-RCNN. Replace <user_id> below with your SSID.
+
+    cd $HOME/code
+    git clone https://github.com/BVLC/caffe clcaffe
+    cd clcaffe
+    git checkout opencl
+    mkdir build && cd build
+    export ISAAC_HOME=$HOME/local
+    cmake .. -DUSE_GREENTEA=ON -DUSE_CUDA=OFF -DUSE_INTEL_SPATIAL=ON -DBUILD_docs=0 -DUSE_ISAAC=ON -DViennaCL_INCLUDE_DIR=$HOME/local/include -DBLAS=mkl -DOPENCL_LIBRARIES=/opt/intel/opencl/libOpenCL.so -DOPENCL_INCLUDE_DIRS=/opt/intel/opencl/include
+    make -j4
+    export CAFFE_ROOT=$HOME/code/clcaffe
+
+Make sure that Caffe is finding your Gen device:
+
+    #:~/code/clcaffe/build (opencl)$ ./tools/caffe device_query -gpu all
+    I0914 10:48:49.130982   890 common.cpp:373] Total devices: 2
+    I0914 10:48:49.131080   890 common.cpp:374] CUDA devices: 0
+    I0914 10:48:49.131099   890 common.cpp:375] OpenCL devices: 2
+    I0914 10:48:49.131101   890 common.cpp:399] Device id:                     0
+    I0914 10:48:49.131103   890 common.cpp:401] Device backend:                OpenCL
+    I0914 10:48:49.131130   890 common.cpp:403] Backend details:               Intel(R) Corporation: OpenCL 2.0
+    I0914 10:48:49.131134   890 common.cpp:405] Device vendor:                 Intel(R) Corporation
+    I0914 10:48:49.131155   890 common.cpp:407] Name:                          Intel(R) HD Graphics
+    I0914 10:48:49.131157   890 common.cpp:409] Total global memory:           26878951424
+    I0914 10:48:49.131160   890 common.cpp:399] Device id:                     1
+    I0914 10:48:49.131178   890 common.cpp:401] Device backend:                OpenCL
+    I0914 10:48:49.131182   890 common.cpp:403] Backend details:               Intel(R) Corporation: OpenCL 2.0
+    I0914 10:48:49.131188   890 common.cpp:405] Device vendor:                 Intel(R) Corporation
+    I0914 10:48:49.131192   890 common.cpp:407] Name:                          Intel(R) Core(TM) i5-6600K CPU @ 3.50GHz
+    I0914 10:48:49.131283   890 common.cpp:409] Total global memory:           33609175040
+ 
+Test your install by benchmarking the Alexnet example:
+    ./tools/caffe time -model ../models/bvlc_alexnet/deploy.prototxt -gpu 0
 
 # Usage
 
@@ -37,41 +87,4 @@ result to the subdirectory ".spatialkernels". Thus at the first run, it will tak
 long time to perform the auto-tuning process. At the second run, it will get the result from the
 cache subdirectory directly.
 
-The spatial domain convolution is enabled by default for Intel Gen Graphics paltform. For
-other platforms, we need to modify net model specification as below:
-
-Take AlexNet as an example, we edit file $CAFFE_ROOT/models/bvlc_alexnet/train_val.prototxt, and add the following line to make conv1 layer to be computed using spatial convolution..
-
-
-     layer {
-       name: "conv1"
-       type: "Convolution"
-       bottom: "data"
-       top: "conv1"
-       param {
-         lr_mult: 1
-         decay_mult: 1
-       }
-       param {
-         lr_mult: 2
-         decay_mult: 0
-       }
-       convolution_param {
-         num_output: 96
-         kernel_size: 11
-         stride: 4
-         engine: INTEL_SPATIAL      <-------------------------- this line!
-         weight_filler {
-           type: "gaussian"
-           std: 0.01
-         }
-         bias_filler {
-           type: "constant"
-           value: 0
-         }
-       }
-     }
-
-# Performance Tuning
-For batch size much larger than 1, we recommend to use ISAAC as the blas library.
-For batch size equal to 1, we recommend to use default blas library. This may change soon as ISAAC is in active development now. We are going to publish our internal ISAAC effort soon, please stay tuned. After that, use ISAAC will always be the best choice for performance on Intel platform.
+The spatial domain convolution is enabled by default for Intel Gen Graphics paltform. 
