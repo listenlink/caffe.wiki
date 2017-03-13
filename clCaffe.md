@@ -13,10 +13,8 @@ The active branch is opencl which we keep it synced with the BVLC caffe's opencl
 
 # Dependencies
 * OpenCL runtime and driver, please see _Usage_ section for details
-* OpenCL BLAS. which is at https://github.com/clMathLibraries/clBLAS
-* ISAAC. The upstream version is at https://github.com/ptillet/isaac. But for now, please use https://github.com/intel/isaac as some of the performance tuning patch is still under review and not merged.
-* (optional) OpenCL FFT to run frequency domain convolution https://github.com/clMathLibraries/clFFT
-* Viennacl latest git master version which is at: https://github.com/viennacl/viennacl-dev
+* ISAAC. The upstream version is at https://github.com/ptillet/isaac. Please use the git master version.
+* Viennacl latest git master version which is at: https://github.com/viennacl/viennacl-dev. Please make sure to use the latest git master version, otherwise, the kernel cache mechanism will be broken.
 
 # Compile & install prerequisites
 Make sure you have installed all the regular Caffe dependencies as described here. 
@@ -80,10 +78,14 @@ Thanks for @ngaloppo to prepare the detail setp by step instructions to prepare 
 
 For 4th or 5th generation Intel Cores and Intel® Xeon® v3, or Intel® Xeon® v4 processor. We recommend the driver at the following link: https://software.intel.com/en-us/articles/opencl-drivers#latest_linux_driver. For 3th generation cores and atom, we recommend Beignet: https://www.freedesktop.org/wiki/Software/Beignet/.
 
-The spatial domain convolution kernel supports all OpenCL platforms now. This convolution kernel
-applies auto-tuner mechanism to tune a best kernel for current parameters then store the
-result to the subdirectory ".spatialkernels". Thus at the first run, it will take relatively
-long time to perform the auto-tuning process. At the second run, it will get the result from the
-cache subdirectory directly.
+# Auto-tuning and kernel cache mechanism
 
-The spatial domain convolution is enabled by default for Intel Gen Graphics paltform. 
+The convolution kernel applies auto-tuner mechanism to tune a best kernel for current parameters then store the
+result to a specified cache directory. Thus at the first run, it will take relatively
+long time to perform the auto-tuning process. At the second run, it will get the result from the
+cache subdirectory directly. By default it will use $HOME/.cache/clcaffe as the cache directory for the auto-tuned configurations. If you specified the VIENNACL_CACHE_PATH as below:
+
+    # export VIENNACL_CACHE_PATH=${HOME}/.cache/viennacl/
+
+Then all the program binary will be cached as well, and the auto-tuned configurations will be stored at ${HOME}/.cache/viennacl/clcaffe/spatialkernels
+If the VIENNACL_CACHE_PATH is empty, the binary kernel/program cache mechanism will be disabled.
