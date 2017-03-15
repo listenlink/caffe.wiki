@@ -37,8 +37,6 @@ clCaffe depends on ViennaCL and ISAAC for optimal performance.
 Optional, but recommended, is to install MKL. Otherwise you'll have to install Atlas or OpenBLAS to install Caffe. Install MKL for Ubuntu from http://softwareproducts.intel.com/ILC/. Before compiling clCaffe, export LD_LIBRARY_PATH to indicate MKL directory
     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/intel/mkl/lib/intel64_lin/
 
-We will clone and install the internal faster-rcnn branch, which contains the latest internal optimizations, and patches for running Faster-RCNN. Replace <user_id> below with your SSID.
-
     cd $HOME/code
     git clone https://github.com/BVLC/caffe clcaffe
     cd clcaffe
