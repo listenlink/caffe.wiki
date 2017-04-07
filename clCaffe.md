@@ -33,6 +33,7 @@ clCaffe depends on ViennaCL and ISAAC for optimal performance.
     cd isaac
     mkdir build && cd build
     cmake -DCMAKE_INSTALL_PREFIX=$HOME/local .. && make -j4
+    make install
 
 Optional, but recommended, is to install MKL. Otherwise you'll have to install Atlas or OpenBLAS to install Caffe. Install MKL for Ubuntu from http://softwareproducts.intel.com/ILC/. Before compiling clCaffe, export LD_LIBRARY_PATH to indicate MKL directory
     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/intel/mkl/lib/intel64_lin/
