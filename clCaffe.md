@@ -1,22 +1,15 @@
 # Caffe's OpenCL backend for Intel
 This repo contains an OpenCL backend for Caffe from Intel. Besides seamless integration of OpenCL support to original Caffe framework, this backend also provides the following major features:
 
-*  Implementation of three types of convolution engines in the forward pass
-+ GEMM (default matrix multiplication approach) embedded in inner-product layer.
-** Spatial domain (best time performer).
+*  Implementation of two types of convolution engines in the forward pass: GEMM based and the Intel spatial convolution. The best option for Intel platform is the intel spatial convolution engine which is much faster than the default one.
 *  Runtime auto-tuner in spatial domain convolution to generate best kernels according to HW config.
 *  Switch among OpenCL, CPU and CUDA implementations at runtime.
 *  It is tested on Intel, AMD and NVidia, with support to OpenCL 1.1 and up.
-
 
 The above features are already in opencl branch which is the staging branch for the upstream BVLC caffe's opencl branch. The most active branch is inference-optimzie branch which has the following additional features:
 
 * FP16 support. Now FP16 is the first class data type in inference-optimization branch.
 * Layer fusion support for inference only, currently the following combinations are supported. Please refer the following section for detail usage of the layer fusion feature.
- * CONV + RELU
- * CONV + BN + SCALE + RELU
- * CONV + BN + SCALE + ELT_WISE + RELU
- * LRN + POOLING
 * SSD support.
 * Yolo2 support.
 
@@ -97,3 +90,46 @@ cache subdirectory directly. By default it will use $HOME/.cache/clcaffe as the 
 
 Then all the program binary will be cached as well, and the auto-tuned configurations will be stored at ${HOME}/.cache/viennacl/clcaffe/spatialkernels
 If the VIENNACL_CACHE_PATH is empty, the binary kernel/program cache mechanism will be disabled.
+
+# Inference optimization
+
+Please be noted that all the following features are in inference-optimization branch only.
+
+## Layer fusion.
+
+ClCaffe is to use a python script to pre-process a topology file and the model parameter file to generate a fused topology file and if needed a fused model parameter. For example, we use the following command to fuse a yolo2 net model:
+
+
+    python /tools/inference-optimize/model_fuse.py --indefinition yolo416/yolo_deploy.prototxt --outdefinition yolo416/fused_yolo_deploy.prototxt --inmodel yolo416/yolo.caffemodel --outmodel yolo416/fused_yolo.caffemodel
+
+After that, you can use the fused_yolo_deploy.protoxt and fused_yolo.caffemodel to do inference which is much faster than the original version.
+
+# FP16 support.
+
+The FP16(half) data type is the first class data type now. You can refer the tools/caffe-fp16.cpp for how to use FP16. In one word, you just need to specifiy half rather than float when you create the net model.
+
+# SSD model support.
+
+The SSD implementation is from https://github.com/weiliu89/caffe/tree/ssd. Please refer the corresponding wiki page to generate SSD model and get the pretrained parameters. You can also use fusion to accelerate the inference speed.
+
+# Yolo2 model support.
+
+Yolo2 models are in models/yolo directly. You need to download https://pjreddie.com/media/files/yolo-voc.weights firstly. And then use the conversion script to convert it to a caffe topology.
+
+    wget https://pjreddie.com/media/files/yolo-voc.weights -O models/yolo/yolo416/yolo.weights
+    python models/yolo/convert_yolo_to_caffemodel.py
+
+Then you will get a caffemodel models/yolo/yolo416/yolo.caffemodel. You can use the fusion script to process it further as below:
+
+    python tools/inference-optimize/model_fuse.py --indefinition yolo416/yolo_deploy.prototxt --outdefinition yolo416/fused_yolo_deploy.prototxt --inmodel yolo416/yolo.caffemodel --outmodel yolo416/fused_yolo.caffemodel
+
+Then you can use this fused model to detect an image.
+Use the FP16 version:
+
+    build/examples/yolo/yolo_detect-fp16.bin models/yolo/yolo416/fused_yolo_deploy.prototxt models/yolo/yolo416/fused_yolo.caffemodel examples/images/fish-bike.jpg out_fp16.jpg
+
+Use the FP32 version:
+
+    build/examples/yolo/yolo_detect models/yolo/yolo416/fused_yolo_deploy.prototxt models/yolo/yolo416/fused_yolo.caffemodel examples/images/fish-bike.jpg out_fp32.jpg
+
+The result should be similar as:
