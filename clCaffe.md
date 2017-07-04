@@ -131,5 +131,3 @@ Use the FP16 version:
 Use the FP32 version:
 
     build/examples/yolo/yolo_detect models/yolo/yolo416/fused_yolo_deploy.prototxt models/yolo/yolo416/fused_yolo.caffemodel examples/images/fish-bike.jpg out_fp32.jpg
-
-The result should be similar as:
