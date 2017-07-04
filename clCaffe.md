@@ -77,7 +77,7 @@ Thanks for @ngaloppo to prepare the detail setp by step instructions to prepare 
 
 # OpenCL drivers for Intel platforms
 
-For 4th or 5th generation Intel Cores and Intel® Xeon® v3, or Intel® Xeon® v4 processor. We recommend the driver at the following link: https://software.intel.com/en-us/articles/opencl-drivers#latest_linux_driver. For 3th generation cores and atom, we recommend Beignet: https://www.freedesktop.org/wiki/Software/Beignet/.
+For 4th,5th,6th or 7th generation Intel Cores and Intel® Xeon® v3, or Intel® Xeon® v4 processor. We recommend the driver at the following link: https://software.intel.com/en-us/articles/opencl-drivers#latest_linux_driver. For 3th generation cores and atom, we recommend Beignet: https://www.freedesktop.org/wiki/Software/Beignet/.
 
 # Auto-tuning and kernel cache mechanism
 
@@ -89,7 +89,7 @@ cache subdirectory directly. By default it will use $HOME/.cache/clcaffe as the 
     # export VIENNACL_CACHE_PATH=${HOME}/.cache/viennacl/
 
 Then all the program binary will be cached as well, and the auto-tuned configurations will be stored at ${HOME}/.cache/viennacl/clcaffe/spatialkernels
-If the VIENNACL_CACHE_PATH is empty, the binary kernel/program cache mechanism will be disabled.
+If the VIENNACL_CACHE_PATH is empty, the binary kernel/program cache mechanism will be disabled. It is recommended to set VIENNACL_CACHE_PATH as it will reduce most of the overhead of the kernel building which may take severa seconds at the begging.
 
 # Inference optimization
 
