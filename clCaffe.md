@@ -2,8 +2,8 @@
 This repo contains an OpenCL backend for Caffe from Intel. Besides seamless integration of OpenCL support to original Caffe framework, this backend also provides the following major features:
 
 *  Implementation of three types of convolution engines in the forward pass
-  **  GEMM (default matrix multiplication approach) embedded in inner-product layer.
-  **  Spatial domain (best time performer).
+**  GEMM (default matrix multiplication approach) embedded in inner-product layer.
+**  Spatial domain (best time performer).
 *  Runtime auto-tuner in spatial domain convolution to generate best kernels according to HW config.
 *  Switch among OpenCL, CPU and CUDA implementations at runtime.
 *  It is tested on Intel, AMD and NVidia, with support to OpenCL 1.1 and up.
