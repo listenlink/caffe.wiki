@@ -2,14 +2,23 @@
 This repo contains an OpenCL backend for Caffe from Intel. Besides seamless integration of OpenCL support to original Caffe framework, this backend also provides the following major features:
 
 *  Implementation of three types of convolution engines in the forward pass
- *  GEMM (default matrix multiplication approach)
- *  Spatial domain (best time performer)
- *  Frequency domain
-*  Runtime auto-tuner in spatial domain convolution to generate best kernels according to HW config
-*  Switch among OpenCL, CPU and CUDA implementations (Now only support build time switching)
-*  It is tested on Intel, AMD and NVidia, with support to OpenCL 1.1 and up
+ *  GEMM (default matrix multiplication approach) embedded in inner-product layer.
+ *  Spatial domain (best time performer).
+*  Runtime auto-tuner in spatial domain convolution to generate best kernels according to HW config.
+*  Switch among OpenCL, CPU and CUDA implementations at runtime.
+*  It is tested on Intel, AMD and NVidia, with support to OpenCL 1.1 and up.
 
-The active branch is opencl which we keep it synced with the BVLC caffe's opencl branch. We already integrated most important spatial domain/fft domain convolution implementations into it and you are encouraging to use this branch.
+
+The above features are already in opencl branch which is the staging branch for the upstream BVLC caffe's opencl branch. The most active branch is inference-optimzie branch which has the following additional features:
+
+* FP16 support. Now FP16 is the first class data type in inference-optimization branch.
+* Layer fusion support for inference only, currently the following combinations are supported. Please refer the following section for detail usage of the layer fusion feature.
+ * CONV + RELU
+ * CONV + BN + SCALE + RELU
+ * CONV + BN + SCALE + ELT_WISE + RELU
+ * LRN + POOLING
+* SSD support.
+* Yolo2 support.
 
 # Dependencies
 * OpenCL runtime and driver, please see _Usage_ section for details
