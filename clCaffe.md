@@ -41,7 +41,7 @@ Optional, but recommended, is to install MKL. Otherwise you'll have to install A
     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/intel/mkl/lib/intel64_lin/
 
     cd $HOME/code
-    git clone https://github.com/BVLC/caffe clcaffe
+    git clone https://github.com/01org/caffe clcaffe
     cd clcaffe
     git checkout inference-optimize
     mkdir build && cd build
