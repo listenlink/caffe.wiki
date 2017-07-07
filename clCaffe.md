@@ -43,7 +43,7 @@ Optional, but recommended, is to install MKL. Otherwise you'll have to install A
     cd $HOME/code
     git clone https://github.com/BVLC/caffe clcaffe
     cd clcaffe
-    git checkout opencl
+    git checkout inference-optimize
     mkdir build && cd build
     export ISAAC_HOME=$HOME/local
     cmake .. -DUSE_GREENTEA=ON -DUSE_CUDA=OFF -DUSE_INTEL_SPATIAL=ON -DBUILD_docs=0 -DUSE_ISAAC=ON -DViennaCL_INCLUDE_DIR=$HOME/local/include -DBLAS=mkl -DOPENCL_LIBRARIES=/opt/intel/opencl/libOpenCL.so -DOPENCL_INCLUDE_DIRS=/opt/intel/opencl/include
