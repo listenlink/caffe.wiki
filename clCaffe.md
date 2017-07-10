@@ -79,6 +79,8 @@ Thanks for @ngaloppo to prepare the detail setp by step instructions to prepare 
 
 For 4th,5th,6th or 7th generation Intel Cores and Intel® Xeon® v3, or Intel® Xeon® v4 processor. We recommend the driver at the following link: https://software.intel.com/en-us/articles/opencl-drivers#latest_linux_driver. For 3th generation cores and atom, we recommend Beignet: https://www.freedesktop.org/wiki/Software/Beignet/.
 
+**Please use the OpenCLSDK 4.1 at http://registrationcenter-download.intel.com/akdlm/irc_nas/11396/SRB4.1_linux64.zip, The latest 5.0 driver has some issue with clCaffe.**
+
 # Auto-tuning and kernel cache mechanism
 
 The convolution kernel applies auto-tuner mechanism to tune a best kernel for current parameters then store the
