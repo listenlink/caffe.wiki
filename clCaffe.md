@@ -27,7 +27,7 @@ clCaffe depends on ViennaCL and ISAAC for optimal performance.
     git clone https://github.com/viennacl/viennacl-dev.git
     cd viennacl-dev
     mkdir build && cd build
-    cmake -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX=$HOME/local - DOPENCL_LIBRARY=/opt/intel/opencl/libOpenCL.so ..
+    cmake -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF -DCMAKE_INSTALL_PREFIX=$HOME/local -DOPENCL_LIBRARY=/opt/intel/opencl/libOpenCL.so ..
     make -j4
     make install
     cd $HOME/code
