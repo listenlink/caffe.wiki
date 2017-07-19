@@ -78,10 +78,14 @@ Thanks for @ngaloppo to prepare the detail setp by step instructions to prepare 
 # Steps for Compiling on CentOS 7
 Because some of the dependencies are hard to install, add the step of compiling on CentOS 7 here.
 1. Add additinal software repo of `epel`
-  $sudo rpm -ivh $ sudo rpm -ivh https://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-10.noarch.rpm (please checkout the latest version of the epel-release-7-xx on https://dl.fedoraproject.org/pub/epel/7/x86_64/e/)
+```
+$sudo rpm -ivh $ sudo rpm -ivh https://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-10.noarch.rpm
+``` 
+(please checkout the latest version of the epel-release-7-xx on https://dl.fedoraproject.org/pub/epel/7/x86_64/e/)
 
 2. Install dependencies with command:
-  $sudo yum install opencl-headers gflags-devel glog-devel lmdb-devel python-devel opencv-devel protobuf-devel leveldb-devel snappy-devel hdf5-devel numpy scipy
+```$sudo yum install opencl-headers gflags-devel glog-devel lmdb-devel python-devel opencv-devel protobuf-devel leveldb-devel snappy-devel hdf5-devel numpy scipy
+```
 
 3. Download and install OpenCL driver following the `OpenCL drivers for Intel platforms` part.
 
