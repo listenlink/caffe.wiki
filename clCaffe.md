@@ -75,6 +75,18 @@ Test your install by benchmarking the Alexnet example:
 
 Thanks for @ngaloppo to prepare the detail setp by step instructions to prepare and compile clcaffe.
 
+# Steps for Compiling on CentOS 7
+Because some of the dependencies are hard to install, add the step of compiling on CentOS 7 here.
+1. Add additinal software repo of `epel`
+  $sudo rpm -ivh $ sudo rpm -ivh https://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-10.noarch.rpm (please checkout the latest version of the epel-release-7-xx on https://dl.fedoraproject.org/pub/epel/7/x86_64/e/)
+
+2. Install dependencies with command:
+  $sudo yum install opencl-headers gflags-devel glog-devel lmdb-devel python-devel opencv-devel protobuf-devel leveldb-devel snappy-devel hdf5-devel numpy scipy
+
+3. Download and install OpenCL driver following the `OpenCL drivers for Intel platforms` part.
+
+4. Follow `Compile & install prerequisites` part to install clCaffe
+
 # OpenCL drivers for Intel platforms
 
 For 4th,5th,6th or 7th generation Intel Cores and Intel® Xeon® v3, or Intel® Xeon® v4 processor. We recommend the driver at the following link: https://software.intel.com/en-us/articles/opencl-drivers#latest_linux_driver. For 3th generation cores and atom, we recommend Beignet: https://www.freedesktop.org/wiki/Software/Beignet/.
